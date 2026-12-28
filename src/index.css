@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  /* Semantic dark baseline — overwritten dynamically from src/config/theme.ts */
+  --bg-base: #04050a;
+  --bg-elevated: rgba(12, 16, 28, 0.56);
+  --bg-subtle: rgba(148, 163, 184, 0.06);
+
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #a1b0c4;
+  --ink-muted: #64748b;
+
+  --border-subtle: rgba(226, 232, 240, 0.1);
+  --border-strong: rgba(226, 232, 240, 0.22);
+
+  --accent-primary: #b8c7e0;
+  --accent-soft: rgba(184, 199, 224, 0.12);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-base);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
